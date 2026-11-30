@@ -14,7 +14,7 @@
 
 - name: Install zrepl package repository
   apt_repository:
-    repo: "deb [arch={{ __zrepl_dpkg_architecture.stdout|trim }}] https://zrepl.cschwarz.com/apt/{{ ansible_distribution|lower }} {{ ansible_distribution_release|lower }} main"
+    repo: "deb [arch={{ __zrepl_dpkg_architecture.stdout|trim }}] https://zrepl.cschwarz.com/apt/{{ ansible_facts.distribution|lower }} {{ ansible_facts.distribution_release|lower }} main"
     state: present
 
 - name: Install zrepl
