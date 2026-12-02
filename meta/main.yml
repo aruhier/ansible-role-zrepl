@@ -1,27 +1,21 @@
 ---
 galaxy_info:
   role_name: zrepl
-  namespace: transitiv
+  namespace: aruhier
   author: Adam James (atj)
   description: Installs and configures zrepl from the offical package repositories.
   company: Transitiv Technologies Ltd.
-  issue_tracker_url: https://github.com/transitiv/ansible-role-zrepl/issues
-  travis_status_url: https://github.com/transitiv/ansible-role-zrepl/workflows/CI/badge.svg
+  issue_tracker_url: https://github.com/aruhier/ansible-role-zrepl/issues
   license: MIT
-  min_ansible_version: 2.4
+  min_ansible_version: "2.12"
   platforms:
-    - name: EL
-      versions:
-        - 7
-        - 8
-    - name: Ubuntu
-      versions:
-        - bionic
-        - focal
     - name: Debian
       versions:
-        - stretch
-        - buster    
+        - bookworm
+        - trixie
+    - name: ArchLinux
+      versions:
+        - all
   galaxy_tags:
     - zrepl
     - zfs
