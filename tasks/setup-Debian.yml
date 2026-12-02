@@ -1,10 +1,12 @@
 ---
+# apt-key is gone since Debian 13: drop the armored key in trusted.gpg.d instead.
 - name: Install zrepl repository key
-  apt_key:
-    id: E101418FD3D6FBCB9D65A62D708699FC5F2EBF16
+  get_url:
     url: https://zrepl.cschwarz.com/apt/apt-key.asc
-    keyring: /etc/apt/trusted.gpg.d/zrepl.gpg
-    state: present
+    dest: /etc/apt/trusted.gpg.d/zrepl.asc
+    owner: root
+    group: root
+    mode: "0644"
 
 - name: Determine dpkg architecture
   command: dpkg --print-architecture
